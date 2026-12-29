@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IVY Listening Part 1</title><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}.mg .foot .btn:not(.ghost){display:none}
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Word Quest Intensive · Listening Part 1</title><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}.mg .foot .btn:not(.ghost){display:none}
 .mg-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mg-prog{flex:1;min-width:140px;height:10px;border-radius:99px;background:#e8e6ef;overflow:hidden}.mg-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b301,#22a06b);transition:width .3s}
 .mg-info{font-size:14px;color:#5b5b6b}.mg-fire{color:#d9480f;font-weight:700}
 .mg-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 14px;min-height:120px}
@@ -13,7 +13,7 @@
 @media (prefers-reduced-motion:reduce){.mg-t{transition:none!important;animation:none!important}}
 </style></head><body>
 
-<title>IVY Listening Part 1</title>
+<title>Word Quest Intensive · Listening Part 1</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,7 +238,7 @@ const TOPICS=["Student Life","Travel and Transport","Services and Amenities","Da
 const TOPIC_VI={"Student Life":"Đời sống sinh viên","Travel and Transport":"Du lịch và giao thông","Services and Amenities":"Dịch vụ và tiện ích","Daily Activities":"Hoạt động hằng ngày","Health and Medical":"Sức khỏe và y tế"};
 (function(){
 const SPEAK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-const NAME_KEY="ivy-p1-name";
+const NAME_KEY="wqintensive-p1-name";
 const hdr=document.getElementById("hdr"),app=document.getElementById("app"),nav=document.getElementById("stepNav"),stepBar=document.getElementById("stepBar"),player=document.getElementById("player");
 
 /* helpers */
@@ -263,11 +263,11 @@ function mark(n,ok){n.classList.remove("right","wrong");n.classList.add(ok?"righ
 function unmark(n){n.classList.remove("right","wrong")}
 /* teacher sheet */
 const SEND_URL="/*__SHEET__*/";
-function devId(){try{let d=localStorage.getItem("ivy-p1-dev");if(!d){d=Math.random().toString(36).slice(2,8);localStorage.setItem("ivy-p1-dev",d)}return d}catch(e){return "?"}}
+function devId(){try{let d=localStorage.getItem("wqintensive-p1-dev");if(!d){d=Math.random().toString(36).slice(2,8);localStorage.setItem("wqintensive-p1-dev",d)}return d}catch(e){return "?"}}
 const HOOK={tick:null,canPlay:null,ended:null,paused:null};
 function postSheet(obj,beacon){if(SEND_URL.indexOf("https://")!==0)return Promise.resolve(false);const body=JSON.stringify(obj);try{if(beacon&&navigator.sendBeacon)return Promise.resolve(navigator.sendBeacon(SEND_URL,new Blob([body],{type:"text/plain;charset=utf-8"})));return fetch(SEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).then(()=>true,()=>false)}catch(e){return Promise.resolve(false)}}
 /* notebook */
-const NB_KEY="ivy-p1-notebook";
+const NB_KEY="wqintensive-p1-notebook";
 function nbAll(){try{return JSON.parse(localStorage.getItem(NB_KEY)||"[]")}catch(e){return []}}
 function nbSave(a){try{localStorage.setItem(NB_KEY,JSON.stringify(a))}catch(e){toast("Máy này không lưu được sổ từ.")}}
 function nbHas(w){const k=String(w).toLowerCase().trim();return nbAll().some(x=>x.w.toLowerCase()===k)}
@@ -289,13 +289,13 @@ function nameBox(){const who=el("div",{class:"who"});who.innerHTML='<label for="
 
 /* home */
 function renderHome(){
-  document.title="IVY Listening Part 1";stepBar.hidden=true;player.hidden=true;
-  hdr.innerHTML='<div class="platform">'+(location.hostname.endsWith("github.io")?'<a class="home" href="../">← IVY Word Quest</a>':'')+'<span class="chip">IVY English</span><span class="code">IELTS Listening · Part 1</span></div><h1>Nghe Part 1 theo chủ đề</h1><p class="lede">Mỗi bài là một bài nghe Part 1. Em học từ, chép chính tả từ khóa từng câu, luyện số và đánh vần, rồi làm đề luyện thi.</p>';
+  document.title="Word Quest Intensive · Listening Part 1";stepBar.hidden=true;player.hidden=true;
+  hdr.innerHTML='<div class="platform">'+(location.hostname.endsWith("github.io")?'<a class="home" href="../">← Word Quest Intensive</a>':'')+'<span class="chip">IVY English</span><span class="code">IELTS Listening · Part 1</span></div><h1>Nghe Part 1 theo chủ đề</h1><p class="lede">Mỗi bài là một bài nghe Part 1. Em học từ, chép chính tả từ khóa từng câu, luyện số và đánh vần, rồi làm đề luyện thi.</p>';
   hdr.appendChild(nameBox());hdr.appendChild(el("div",{class:"opts"},'<a class="btn amber sm" href="#so-tu">Sổ từ của em (<span class="nb-count">'+nbAll().length+'</span>)</a>'));app.innerHTML="";
   TOPICS.forEach(tp=>{const list=LESSONS.filter(l=>l.topic===tp);if(!list.length)return;
     const s=el("section",{class:"step",id:"topic-"+tp.toLowerCase().replace(/\W+/g,"-")});
     s.appendChild(el("div",{class:"step-head"},'<span class="eyebrow">'+list.length+' bài · '+esc(TOPIC_VI[tp]||"")+'</span><h2>'+esc(tp)+'</h2>'));
-    const ul=el("div",{class:"lesson-list"});list.forEach((L,i)=>{const a=el("a",{class:"lesson",href:"#"+L.id});const st=load("ivy-p1-"+L.id,{total:null});
+    const ul=el("div",{class:"lesson-list"});list.forEach((L,i)=>{const a=el("a",{class:"lesson",href:"#"+L.id});const st=load("wqintensive-p1-"+L.id,{total:null});
       a.innerHTML='<span class="wk">'+(i+1)+'</span><span class="nm">'+esc(L.title)+'<span class="cd">'+(L.audio?'<b style="color:var(--ok)">có audio</b>':'chưa gắn audio')+'</span></span><span class="pr'+(st.total?" ok":"")+'">'+(st.total?esc(st.total):"Chưa làm")+'</span>';ul.appendChild(a)});
     s.appendChild(ul);app.appendChild(s)});
   const h=el("section",{class:"step"});h.appendChild(el("div",{class:"step-head"},'<span class="eyebrow">Cách làm</span><h2>Mỗi bài làm thế nào</h2>'));
@@ -306,7 +306,7 @@ function renderHome(){
 /* lesson */
 function renderLesson(L){
   document.title=L.title;
-  const AK="ivy-p1-att-"+L.id;const ATT=load(AK,{});const SK="ivy-p1-"+L.id;let S=load(SK,{v:{},done:{},total:null});S.v=S.v||{};S.done=S.done||{};const save=()=>store(SK,S);
+  const AK="wqintensive-p1-att-"+L.id;const ATT=load(AK,{});const SK="wqintensive-p1-"+L.id;let S=load(SK,{v:{},done:{},total:null});S.v=S.v||{};S.done=S.done||{};const save=()=>store(SK,S);
   S.cov=S.cov||{};S.lt=S.lt||0;S.pl=S.pl||{};S.exUsed=S.exUsed||{};S.flags=S.flags||{};S.shd=S.shd||{};S.dur=S.dur||{};
   const SEGR=(L.audio&&L.audio.segs)||{};const gates=[];
   const bump=k=>{S.pl[k]=(S.pl[k]||0)+1};
