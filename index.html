@@ -8158,7 +8158,7 @@ if(typeof progressSummary === 'function'){
 }
 
 </script>
-<div id="ivyFoot" style="text-align:center;margin:40px auto 28px;font-size:14px;color:#6b6b73">IVY IELTS · Word Quest Intensive &nbsp;·&nbsp; <a href="teacher.html" style="color:#BB0000;font-weight:700;text-decoration:none">👩‍🏫 Đăng nhập giáo viên</a> &nbsp;·&nbsp; <span id="ivyVer" style="color:#9a9aa3">bản 31/12 · 11:00</span></div>
+<div id="ivyFoot" style="text-align:center;margin:40px auto 28px;font-size:14px;color:#6b6b73">IVY IELTS · Word Quest Intensive &nbsp;·&nbsp; <a href="teacher.html" style="color:#BB0000;font-weight:700;text-decoration:none">👩‍🏫 Đăng nhập giáo viên</a> &nbsp;·&nbsp; <span id="ivyVer" style="color:#9a9aa3">bản 4 · 31/12</span></div>
 <script>
 /* Bài nói mẫu, câu hỏi, đề thi: tải từ Firestore (content/S0) sau khi đăng nhập. NOI chỉ có số câu. */
 const SHADOW = {};
@@ -9367,6 +9367,7 @@ function asgStale(a, d){ return !!(a && a.due) && Date.now() > asgDueAt(a) + (d=
     p1l:        {label:'Luyện nghe Part 1 (Cam)', icon:'🎧'},
     part1:      {label:'Từ vựng Part 1 theo chủ đề', icon:'🎯'},
     final:      {label:'Thi cuối khóa',    icon:'🎓'},
+    gnoi:       {label:'Game nói',         icon:'🎮'},
     ai:         {label:'Luyện nói với AI', icon:'🤖'},
     fc:         {label:'Speaking Forecast', icon:'🔮'},
     prewrite:   {label:'Pre-Writing',      icon:'✏️'},
@@ -9379,7 +9380,7 @@ function asgStale(a, d){ return !!(a && a.due) && Date.now() > asgDueAt(a) + (d=
   const SKILL_SECS = {
     listening: ['vocab','prelisten','postlisten','book','test'],
     reading:   ['vocab','preread','postread','book','test'],
-    speaking:  ['vocab','book','shadow','ai','test','final']
+    speaking:  ['vocab','book','shadow','gnoi','ai','test','final']
   };
   const SKILL_NAME = {listening:'Listening', reading:'Reading', speaking:'Speaking', writing:'Writing'};
   NAV_SKILLS.pre = [{id:'listening', label:'Listening', icon:'🎧'}, {id:'reading', label:'Reading', icon:'📖'}, {id:'speaking', label:'Speaking', icon:'🗣️'}];
@@ -9402,6 +9403,7 @@ function asgStale(a, d){ return !!(a && a.due) && Date.now() > asgDueAt(a) + (d=
     if(sec==='part1') return camTopics().length + ' chủ đề';
     if(sec==='p1l') return (typeof P1_LESSONS!=='undefined' ? P1_LESSONS.length : 0) + ' bài';
     if(sec==='final') return '12 đề';
+    if(sec==='gnoi') return '4 game';
     if(sec==='fc'){ try{ const B = aifcBank(); return (B[1].length+B[2].length+B[3].length)+' câu'; }catch(e){ return 'Part 1·2·3'; } }
     if(sec==='ai'){ try{ const B = aispBank(); return (B[1].length+B[2].length+B[3].length)+' câu'; }catch(e){ return 'Part 1·2·3'; } }
     if(sec==='wt1') return (typeof WT1_BANK!=='undefined' ? WT1_BANK.length : 0)+' đề';
@@ -9454,6 +9456,7 @@ function asgStale(a, d){ return !!(a && a.due) && Date.now() > asgDueAt(a) + (d=
       prelisten: 'Làm trước khi nghe bài trên lớp: làm quen từ khóa, đoán nội dung bài nghe.',
       postlisten: 'Làm sau khi nghe và chữa bài trên lớp: chép chính tả, ôn từ khóa của bài nghe.',
       test: 'Bài kiểm tra từ vựng của từng unit. Mỗi câu có giờ riêng; rời trang 3 lần là bài tự nộp. Chỉ lần làm đầu tiên được tính điểm.',
+      gnoi: 'Chơi game bằng giọng nói: em chọn unit, bật micro và nói. Máy nghe rồi chấm điểm ngay. Dùng Chrome hoặc Edge để máy nghe tốt nhất.',
       shadow: 'Nghe và nói theo các bài nói mẫu trong giáo trình Speaking của từng unit. Web chấm độ khớp lời nói của em.',
       final: 'Bài thi Speaking cuối khóa như phòng thi thật: 12 đề cố định, mỗi đề Part 1 (3 chủ đề), Part 2 (cue card) và Part 3. Em xem đề rồi chọn đề để thi; máy đọc câu hỏi, em trả lời và được quay video. Máy ước tính band, cô chấm chính thức.',
       fc: 'Luyện nói theo bộ dự đoán đề IELTS Speaking tháng 9–12/2026: 46 chủ đề Part 1, 70 đề Part 2 và 210 câu Part 3. Mỗi câu có gợi ý ý tưởng, từ vựng và câu trả lời mẫu band 7+; ghi âm để máy chấm theo 4 tiêu chí IELTS.',
@@ -9518,6 +9521,7 @@ function asgStale(a, d){ return !!(a && a.due) && Date.now() > asgDueAt(a) + (d=
     if(sec==='wt2'){ grid.classList.remove('rt-hub-grid'); if(typeof wt2RenderInto==='function') wt2RenderInto(grid); return; }
     if(sec==='fc'){ grid.classList.remove('rt-hub-grid'); if(typeof aifcRenderInto==='function') aifcRenderInto(grid); return; }
     if(sec==='ai'){ grid.classList.remove('rt-hub-grid'); if(typeof aispRenderInto==='function') aispRenderInto(grid); return; }
+    if(sec==='gnoi'){ grid.classList.remove('rt-hub-grid'); if(typeof gnRenderInto==='function') gnRenderInto(grid, (tid, g)=> openPanel(tid, 'practice', ()=> launchActivity(g))); return; }
     if(sec==='final'){ grid.classList.remove('rt-hub-grid'); if(typeof spxRenderInto==='function') spxRenderInto(grid); return; }
     if(sec==='part1' || sec==='p1l'){
       grid.classList.remove('rt-hub-grid');
@@ -14499,7 +14503,7 @@ window.ivyAsgQ = function(cls){
   if(typeof recordActivityResult==='function'){
     const _r = recordActivityResult;
     recordActivityResult = function(id, correct, total){
-      try{ const nm = {guess:'Đoán từ', 'match-def':'Nối từ – nghĩa', collocation:'Collocation', 'word-family':'Word family', error:'Tìm lỗi sai', sorting:'Phân loại từ'}[id] || id;
+      try{ const nm = {guess:'Đoán từ', 'match-def':'Nối từ – nghĩa', collocation:'Collocation', 'word-family':'Word family', error:'Tìm lỗi sai', sorting:'Phân loại từ', 'gn-keo':'Game nói: Kéo co phát âm', 'gn-doan':'Game nói: Nhìn nghĩa đoán từ', 'gn-quay':'Game nói: Vòng quay câu hỏi', 'gn-60s':'Game nói: Nói liên tục 60 giây'}[id] || id;
         ivyLog({it: 'act:' + id, tid: state.currentTopic, ty: nm, c: correct, t: total, det: (window.IVYQ && IVYQ.length) ? IVYQ.splice(0) : []}); }catch(e){}
       return _r.apply(this, arguments);
     };
@@ -14647,5 +14651,6 @@ window.ivyAsgQ = function(cls){
   (function pre(){ if(typeof currentStudent!=='undefined' && currentStudent && currentStudent.cloud && typeof CLOUD!=='undefined' && CLOUD.auth && CLOUD.auth.currentUser) load('S0').catch(()=>{}); else setTimeout(pre, 2000); })();
 })();
 </script>
+<script src="game-noi.js"></script>
 </body>
 </html>
